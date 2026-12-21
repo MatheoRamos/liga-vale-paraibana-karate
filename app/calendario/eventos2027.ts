@@ -20,7 +20,7 @@ export type Evento = {
 export const ANO_CALENDARIO = 2027;
 
 export const eventos2027: Evento[] = [
-  { inicio: '2027-01-23', detalhe: 'Sábado', titulo: 'Gashuku', local: 'Seminário Técnico', tipo: 'liga' },
+  { inicio: '2027-01-23', detalhe: 'Sábado', titulo: 'Gashuku', local: 'Seminário Técnico · Ginásio Poliesportivo Companhia de Artes e Esportes (Cachoeira Paulista – SP)', tipo: 'liga' },
   { inicio: '2027-02-14', detalhe: 'Domingo · 18h30', titulo: 'Reunião de Dirigentes e Professores', local: 'Online', tipo: 'online' },
   { inicio: '2027-02-28', detalhe: 'Domingo · 18h30', titulo: 'Clínica de Arbitragem', local: 'Online', tipo: 'online' },
   { inicio: '2027-03-14', titulo: '1º Campeonato Liga Vale Paraibana de Karatê – LVPK', local: 'Abertura', tipo: 'liga' },
