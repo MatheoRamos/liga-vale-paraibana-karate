@@ -166,7 +166,7 @@ export default function Karate() {
             </div>
 
             {/* Menu Central Desktop */}
-            <div className="hidden lg:flex items-center space-x-7 text-xs md:text-sm font-bold tracking-wider">
+            <div className="hidden lg:flex items-center space-x-5 xl:space-x-7 text-xs md:text-sm font-bold tracking-wider">
               <a href="/" className="text-blue-100 hover:text-orange-400 transition-colors py-2 relative group">
                 HOME
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-orange-400 transition-all duration-300 group-hover:w-full"></span>
@@ -178,6 +178,10 @@ export default function Karate() {
               <a href="/karate" className="text-orange-400 py-2 relative group">
                 KARATÊ
                 <span className="absolute bottom-0 left-0 w-full h-0.5 bg-orange-400"></span>
+              </a>
+              <a href="/calendario" className="text-blue-100 hover:text-orange-400 transition-colors py-2 relative group">
+                CALENDÁRIO
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-orange-400 transition-all duration-300 group-hover:w-full"></span>
               </a>
               <a href="/login#custas" className="text-blue-100 hover:text-orange-400 transition-colors py-2 relative group">
                 CUSTAS
@@ -225,6 +229,13 @@ export default function Karate() {
               className="block px-3 py-2.5 rounded-lg text-sm font-bold text-orange-400 bg-white/10"
             >
               KARATÊ
+            </a>
+            <a 
+              href="/calendario" 
+              onClick={() => setMenuMobileAberto(false)}
+              className="block px-3 py-2.5 rounded-lg text-sm font-bold text-white hover:bg-white/10 hover:text-orange-400 transition-colors"
+            >
+              CALENDÁRIO
             </a>
             <a 
               href="/login#custas" 
@@ -585,6 +596,7 @@ export default function Karate() {
             <h4 className="text-white font-bold mb-2 uppercase text-xs tracking-wider">Links Rápidos</h4>
             <ul className="space-y-1.5 text-xs text-slate-400">
               <li><a href="/login#custas" className="hover:text-white transition-colors">Tabela de Custas 2026</a></li>
+              <li><a href="/calendario" className="hover:text-white transition-colors">Calendário de Eventos 2027</a></li>
               <li><a href="/login#documentos" className="hover:text-white transition-colors">Documentos para Filiação</a></li>
               <li><a href="/institucional" className="hover:text-white transition-colors">História da LVPK</a></li>
             </ul>

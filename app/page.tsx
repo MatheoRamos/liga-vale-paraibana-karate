@@ -21,12 +21,22 @@ import {
   FileText,
   DollarSign,
   GraduationCap,
-  Building
+  Building,
+  CalendarDays
 } from 'lucide-react';
+import {
+  ANO_CALENDARIO,
+  ROTULO_TIPO,
+  formatarData,
+  useHoje,
+  proximosEventos,
+} from './calendario/eventos2027';
 
 export default function App() {
   const [menuMobileAberto, setMenuMobileAberto] = useState(false);
   const [mostrarVoltarTopo, setMostrarVoltarTopo] = useState(false);
+  const hoje = useHoje();
+  const eventosEmDestaque = proximosEventos(hoje ?? '0000-00-00', 3);
 
   // Efeito para monitorar rolagem (para botão de voltar ao topo)
   useEffect(() => {
@@ -49,7 +59,7 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 relative selection:bg-[#ea580c] selection:text-white">
       
       {/* ======================================================== */}
-      {/* 1. NAVBAR OFICIAL MODERNA (Sem eventos, com CUSTAS/CONTATO)*/}
+      {/* 1. NAVBAR OFICIAL MODERNA                               */}
       {/* ======================================================== */}
       <nav className="bg-[#1e3a8a]/95 backdrop-blur-md text-white sticky top-0 z-50 shadow-xl border-b-4 border-[#ea580c] transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -83,7 +93,7 @@ export default function App() {
             </div>
 
             {/* Menu Central Desktop */}
-            <div className="hidden lg:flex items-center space-x-7 text-xs md:text-sm font-bold tracking-wider">
+            <div className="hidden lg:flex items-center space-x-5 xl:space-x-7 text-xs md:text-sm font-bold tracking-wider">
               <a href="/" className="text-orange-400 py-2 relative group">
                 HOME
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-orange-400 transition-all duration-300 group-hover:w-full"></span>
@@ -94,6 +104,10 @@ export default function App() {
               </a>
               <a href="/karate" className="text-blue-100 hover:text-orange-400 transition-colors py-2 relative group">
                 KARATÊ
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-orange-400 transition-all duration-300 group-hover:w-full"></span>
+              </a>
+              <a href="/calendario" className="text-blue-100 hover:text-orange-400 transition-colors py-2 relative group">
+                CALENDÁRIO
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-orange-400 transition-all duration-300 group-hover:w-full"></span>
               </a>
               <a href="/login#custas" className="text-blue-100 hover:text-orange-400 transition-colors py-2 relative group">
@@ -142,6 +156,13 @@ export default function App() {
               className="block px-3 py-2.5 rounded-lg text-sm font-bold text-white hover:bg-white/10 hover:text-orange-400 transition-colors"
             >
               KARATÊ
+            </a>
+            <a 
+              href="/calendario" 
+              onClick={() => setMenuMobileAberto(false)}
+              className="block px-3 py-2.5 rounded-lg text-sm font-bold text-white hover:bg-white/10 hover:text-orange-400 transition-colors"
+            >
+              CALENDÁRIO
             </a>
             <a 
               href="/login#custas" 
@@ -409,7 +430,66 @@ export default function App() {
       </section>
 
       {/* ======================================================== */}
-      {/* 5. PRESENÇA REGIONAL NO VALE DO PARAÍBA                   */}
+      {/* 5. PRÓXIMOS EVENTOS (dados em calendario/eventos2027.ts)  */}
+      {/* ======================================================== */}
+      <section className="py-16 bg-slate-50 border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+            <div>
+              <span className="text-orange-600 text-xs font-black uppercase tracking-widest flex items-center gap-2 mb-2">
+                <CalendarDays size={16} /> CALENDÁRIO OFICIAL {ANO_CALENDARIO}
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black text-[#1e3a8a] tracking-tight">
+                Próximos Eventos
+              </h2>
+            </div>
+            <a
+              href="/calendario"
+              className="inline-flex items-center gap-2 self-start sm:self-auto bg-[#1e3a8a] hover:bg-[#ea580c] text-white px-6 py-3 rounded-full font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-md hover:-translate-y-1 active:translate-y-0"
+            >
+              VER CALENDÁRIO COMPLETO <ChevronRight size={16} />
+            </a>
+          </div>
+
+          {eventosEmDestaque.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {eventosEmDestaque.map((ev, i) => (
+                <a
+                  key={ev.inicio + ev.titulo}
+                  href="/calendario"
+                  className={`group bg-white rounded-2xl p-6 shadow-md hover:shadow-xl border transition-all duration-300 hover:-translate-y-1 flex flex-col ${i === 0 ? 'border-[#ea580c] border-l-4' : 'border-slate-200 hover:border-orange-300'}`}
+                >
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <div>
+                      <span className="block font-black text-2xl text-[#1e3a8a] leading-none">{formatarData(ev)}</span>
+                      {ev.detalhe && <span className="block text-xs text-slate-500 font-semibold mt-1">{ev.detalhe}</span>}
+                    </div>
+                    <span className={`shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${ROTULO_TIPO[ev.tipo].classe}`}>
+                      {ROTULO_TIPO[ev.tipo].texto}
+                    </span>
+                  </div>
+                  <h3 className="font-black text-slate-900 text-lg leading-snug group-hover:text-[#ea580c] transition-colors">
+                    {ev.titulo}
+                  </h3>
+                  {ev.local && (
+                    <p className="text-sm text-slate-600 mt-2 flex items-start gap-1.5">
+                      <MapPin size={14} className="text-[#ea580c] mt-0.5 shrink-0" />
+                      <span>{ev.local}</span>
+                    </p>
+                  )}
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p className="text-slate-600 text-sm">
+              Todos os eventos de {ANO_CALENDARIO} já foram realizados. Em breve, o novo calendário será divulgado.
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* ======================================================== */}
+      {/* 6. PRESENÇA REGIONAL NO VALE DO PARAÍBA                   */}
       {/* ======================================================== */}
       <section className="py-12 bg-slate-100 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -423,7 +503,7 @@ export default function App() {
       </section>
 
       {/* ======================================================== */}
-      {/* 6. FOOTER OFICIAL (id="contato" Para Scroll Suave)        */}
+      {/* 7. FOOTER OFICIAL (id="contato" Para Scroll Suave)        */}
       {/* ======================================================== */}
       <footer id="contato" className="bg-[#0f172a] text-slate-300 py-16 border-t-4 border-[#ea580c] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -494,6 +574,7 @@ export default function App() {
             <h4 className="text-white font-bold mb-2 uppercase text-xs tracking-wider">Links Rápidos</h4>
             <ul className="space-y-1.5 text-xs text-slate-400">
               <li><a href="/login#custas" className="hover:text-white transition-colors">Tabela de Custas 2026</a></li>
+              <li><a href="/calendario" className="hover:text-white transition-colors">Calendário de Eventos 2027</a></li>
               <li><a href="/login#documentos" className="hover:text-white transition-colors">Documentos para Filiação</a></li>
               <li><a href="/institucional" className="hover:text-white transition-colors">Diretoria da Liga</a></li>
             </ul>
@@ -517,7 +598,7 @@ export default function App() {
       </footer>
 
       {/* ======================================================== */}
-      {/* 7. BOTÃO FLUTUANTE DE VOLTAR AO TOPO                     */}
+      {/* 8. BOTÃO FLUTUANTE DE VOLTAR AO TOPO                     */}
       {/* ======================================================== */}
       {mostrarVoltarTopo && (
         <button
