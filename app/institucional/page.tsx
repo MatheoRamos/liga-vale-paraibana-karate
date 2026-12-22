@@ -523,7 +523,7 @@ export default function Institucional() {
 
             <h4 className="text-white font-bold mb-2 uppercase text-xs tracking-wider">Links Rápidos</h4>
             <ul className="space-y-1.5 text-xs text-slate-400">
-              <li><a href="/login#custas" className="hover:text-white transition-colors">Tabela de Custas 2026</a></li>
+              <li><a href="/login#custas" className="hover:text-white transition-colors">Tabela de Custas 2027</a></li>
               <li><a href="/calendario" className="hover:text-white transition-colors">Calendário de Eventos 2027</a></li>
               <li><a href="/login#documentos" className="hover:text-white transition-colors">Documentos para Filiação</a></li>
               <li><a href="/karate" className="hover:text-white transition-colors">Estilos de Karatê</a></li>

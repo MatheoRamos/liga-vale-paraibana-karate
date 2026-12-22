@@ -171,7 +171,7 @@ export default function FiliacaoELoginPage() {
   const baixarFichaAcademia = () =>
     gerarFichaPdf({
       titulo: 'Ficha de Cadastro - Academia / Dojo',
-      subtitulo: 'Tipo de solicitação: Filiação de Academia (taxa R$ 195,00)',
+      subtitulo: 'Tipo de solicitação: Filiação de Academia (taxa R$ 250,00)',
       campos: [
         { rotulo: 'Nome da academia / dojo / clube', valor: formAcademia.nomeAcademia },
         { rotulo: 'Estilo de Karatê', valor: formAcademia.estilo },
@@ -832,7 +832,7 @@ export default function FiliacaoELoginPage() {
                   <li>Documento de identidade e CPF do Sensei Responsável;</li>
                   <li>Comprovante de endereço do Dojo ou Contrato Social / Alvará / CNPJ (caso possua);</li>
                   <li>Relação inicial de atletas matriculados para cadastro no sistema;</li>
-                  <li>Comprovante de pagamento da taxa de filiação de academia no valor de <strong>R$ 195,00</strong>.</li>
+                  <li>Comprovante de pagamento da taxa de filiação de academia no valor de <strong>R$ 250,00</strong>.</li>
                 </ul>
               </div>
 
@@ -842,7 +842,7 @@ export default function FiliacaoELoginPage() {
                   Forma de pagamento
                 </h4>
                 <p className="text-slate-600 text-sm md:text-base mb-4">
-                  O pagamento da taxa de R$ 195,00 pode ser realizado por transferência bancária ou PIX:
+                  O pagamento da taxa de R$ 250,00 pode ser realizado por transferência bancária ou PIX:
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-800">
                   <div className="bg-white p-4 rounded-xl border border-slate-200">
@@ -882,7 +882,7 @@ export default function FiliacaoELoginPage() {
             Regimento de custas
           </h2>
           <p className="text-sky-600 font-bold text-base md:text-lg mb-8">
-            A partir de 01.01.2026
+            A partir de 01.01.2027
           </p>
 
           {/* Tabela de Valores */}
@@ -902,7 +902,7 @@ export default function FiliacaoELoginPage() {
                   <tr className="hover:bg-slate-50 transition-colors">
                     <td className="py-4 px-4 text-center font-bold text-slate-400">01</td>
                     <td className="py-4 px-6 font-medium text-slate-900">Taxa de filiação de academias, clubes e associações</td>
-                    <td className="py-4 px-6 text-right font-bold text-slate-900">R$ 195,00</td>
+                    <td className="py-4 px-6 text-right font-bold text-slate-900">R$ 250,00</td>
                   </tr>
 
                   {/* 02 */}
@@ -920,27 +920,27 @@ export default function FiliacaoELoginPage() {
                       <div className="space-y-1.5 pl-3 border-l-2 border-slate-200 text-slate-600 text-sm">
                         <div className="flex justify-between py-0.5">
                           <span>1º Dan (Sho-dan)</span>
-                          <span className="font-semibold text-slate-800">R$ 360,00</span>
+                          <span className="font-semibold text-slate-800">R$ 150,00</span>
                         </div>
                         <div className="flex justify-between py-0.5">
                           <span>2º Dan (Ni-dan)</span>
-                          <span className="font-semibold text-slate-800">R$ 440,00</span>
+                          <span className="font-semibold text-slate-800">R$ 200,00</span>
                         </div>
                         <div className="flex justify-between py-0.5">
                           <span>3º Dan (San-dan)</span>
-                          <span className="font-semibold text-slate-800">R$ 550,00</span>
+                          <span className="font-semibold text-slate-800">R$ 250,00</span>
                         </div>
                         <div className="flex justify-between py-0.5">
                           <span>4º Dan (Yon-dan)</span>
-                          <span className="font-semibold text-slate-800">R$ 820,00</span>
+                          <span className="font-semibold text-slate-800">R$ 300,00</span>
                         </div>
                         <div className="flex justify-between py-0.5">
                           <span>5º Dan (Go-dan)</span>
-                          <span className="font-semibold text-slate-800">R$ 1200,00</span>
+                          <span className="font-semibold text-slate-800">R$ 350,00</span>
                         </div>
                         <div className="flex justify-between py-0.5">
-                          <span>6º Dan (Roku-dan)</span>
-                          <span className="font-semibold text-slate-800">R$ 1500,00</span>
+                          <span>6º Dan (Roku-dan) em diante</span>
+                          <span className="font-semibold text-slate-800">Isento</span>
                         </div>
                       </div>
                     </td>
@@ -953,21 +953,21 @@ export default function FiliacaoELoginPage() {
                   <tr className="hover:bg-slate-50 transition-colors">
                     <td className="py-4 px-4 text-center font-bold text-slate-400">04</td>
                     <td className="py-4 px-6 font-medium text-slate-900">Certificado de Kyu</td>
-                    <td className="py-4 px-6 text-right font-bold text-slate-900">R$ 25,00</td>
+                    <td className="py-4 px-6 text-right font-bold text-slate-900">R$ 30,00</td>
                   </tr>
 
                   {/* 05 */}
                   <tr className="hover:bg-slate-50 transition-colors">
                     <td className="py-4 px-4 text-center font-bold text-slate-400">05</td>
                     <td className="py-4 px-6 font-medium text-slate-900">Diploma de Grau (2ª via)</td>
-                    <td className="py-4 px-6 text-right font-bold text-slate-900">R$ 180,00</td>
+                    <td className="py-4 px-6 text-right font-bold text-slate-900">R$ 80,00</td>
                   </tr>
 
                   {/* 06 */}
                   <tr className="hover:bg-slate-50 transition-colors">
                     <td className="py-4 px-4 text-center font-bold text-slate-400">06</td>
                     <td className="py-4 px-6 font-medium text-slate-900">Anuidade Faixa Preta LVPK</td>
-                    <td className="py-4 px-6 text-right font-bold text-slate-900">R$ 60,00</td>
+                    <td className="py-4 px-6 text-right font-bold text-slate-900">R$ 80,00</td>
                   </tr>
 
                   {/* 07 */}
@@ -1002,7 +1002,7 @@ export default function FiliacaoELoginPage() {
                   <tr className="hover:bg-slate-50 transition-colors">
                     <td className="py-4 px-4 text-center font-bold text-slate-400">11</td>
                     <td className="py-4 px-6 font-medium text-slate-900">Taxa de competição – filiados (por atleta)</td>
-                    <td className="py-4 px-6 text-right font-bold text-slate-900">R$ 50,00</td>
+                    <td className="py-4 px-6 text-right font-bold text-slate-900">R$ 60,00</td>
                   </tr>
 
                   {/* 12 */}
@@ -1012,38 +1012,11 @@ export default function FiliacaoELoginPage() {
                     <td className="py-4 px-6 text-right font-bold text-slate-900">R$ 95,00</td>
                   </tr>
 
-                  {/* 13 Anuidade Nacional */}
-                  <tr className="bg-slate-50/50">
-                    <td className="py-4 px-4 text-center font-bold text-slate-400 align-top">13</td>
-                    <td className="py-4 px-6">
-                      <div className="font-bold text-slate-900 mb-1">
-                        Anuidade Nacional (será pago à LVPK que fará o repasse)
-                      </div>
-                      <div className="text-xs text-slate-500 mb-2">
-                        (as anuidades têm vencimentos específicos por graduação)
-                      </div>
-                      <div className="space-y-1.5 pl-3 border-l-2 border-slate-200 text-slate-600 text-sm">
-                        <div className="flex justify-between py-0.5">
-                          <span>Faixa Preta (vencimento em 30 de março)</span>
-                          <span className="font-semibold text-slate-800">R$ 176,00</span>
-                        </div>
-                        <div className="flex justify-between py-0.5">
-                          <span>Faixa Marrom (vencimento em 16 de março)</span>
-                          <span className="font-semibold text-slate-800">R$ 88,00</span>
-                        </div>
-                        <div className="flex justify-between py-0.5">
-                          <span>Faixa Colorida (vencimento em 27 de abril)</span>
-                          <span className="font-semibold text-slate-800">R$ 44,00</span>
-                        </div>
-                        <div className="flex justify-between py-0.5">
-                          <span>Academia / Clube</span>
-                          <span className="font-semibold text-slate-800">R$ 176,00</span>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-4 px-6 text-right font-semibold text-slate-500 text-xs align-top">
-                      Conforme categoria
-                    </td>
+                  {/* 13 */}
+                  <tr className="hover:bg-slate-50 transition-colors">
+                    <td className="py-4 px-4 text-center font-bold text-slate-400">13</td>
+                    <td className="py-4 px-6 font-medium text-slate-900">Taxa de protesto</td>
+                    <td className="py-4 px-6 text-right font-bold text-slate-900">R$ 200,00</td>
                   </tr>
 
                 </tbody>
