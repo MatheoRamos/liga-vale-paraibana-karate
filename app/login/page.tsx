@@ -28,6 +28,7 @@ import {
   Sparkles,
   ChevronRight
 } from 'lucide-react';
+import FaixaPatrocinadores from '../components/patrocinadores/FaixaPatrocinadores';
 import { gerarFichaPdf, formatarData, nomeArquivoFicha, CONTATO_LIGA } from './gerarFichaPdf';
 
 // Estilos aceitos pela LVPK e a ordem de graduação de cada um (mesma da página Karatê)
@@ -1082,6 +1083,9 @@ export default function FiliacaoELoginPage() {
 
         </div>
       </section>
+
+      {/* Faixa de patrocinadores (dados em components/patrocinadores/dados.ts) */}
+      <FaixaPatrocinadores />
 
       {/* ======================================================== */}
       {/* 9. FOOTER (Rodapé conforme o padrão oficial e documento)  */}

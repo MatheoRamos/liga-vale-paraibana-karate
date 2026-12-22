@@ -12,6 +12,7 @@ import {
   CalendarDays,
   MapPin
 } from 'lucide-react';
+import FaixaPatrocinadores from '../components/patrocinadores/FaixaPatrocinadores';
 import {
   ANO_CALENDARIO,
   MESES,
@@ -352,6 +353,9 @@ export default function Calendario() {
           </div>
         </div>
       </section>
+
+      {/* Faixa de patrocinadores (dados em components/patrocinadores/dados.ts) */}
+      <FaixaPatrocinadores />
 
       {/* ======================================================== */}
       {/* 5. FOOTER OFICIAL (id="contato")                         */}

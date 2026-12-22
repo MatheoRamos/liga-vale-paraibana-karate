@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   GraduationCap
 } from 'lucide-react';
+import FaixaPatrocinadores from '../components/patrocinadores/FaixaPatrocinadores';
 
 export default function Karate() {
   const [menuMobileAberto, setMenuMobileAberto] = useState(false);
@@ -523,6 +524,9 @@ export default function Karate() {
           </div>
         </div>
       </section>
+
+      {/* Faixa de patrocinadores (dados em components/patrocinadores/dados.ts) */}
+      <FaixaPatrocinadores />
 
       {/* ======================================================== */}
       {/* 6. FOOTER OFICIAL (id="contato")                         */}

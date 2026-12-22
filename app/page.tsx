@@ -31,6 +31,7 @@ import {
   useHoje,
   proximosEventos,
 } from './calendario/eventos2027';
+import Patrocinadores from './components/patrocinadores/Patrocinadores';
 
 export default function App() {
   const [menuMobileAberto, setMenuMobileAberto] = useState(false);
@@ -503,7 +504,12 @@ export default function App() {
       </section>
 
       {/* ======================================================== */}
-      {/* 7. FOOTER OFICIAL (id="contato" Para Scroll Suave)        */}
+      {/* 7. PATROCINADORES (dados em components/patrocinadores)   */}
+      {/* ======================================================== */}
+      <Patrocinadores />
+
+      {/* ======================================================== */}
+      {/* 8. FOOTER OFICIAL (id="contato" Para Scroll Suave)        */}
       {/* ======================================================== */}
       <footer id="contato" className="bg-[#0f172a] text-slate-300 py-16 border-t-4 border-[#ea580c] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -598,7 +604,7 @@ export default function App() {
       </footer>
 
       {/* ======================================================== */}
-      {/* 8. BOTÃO FLUTUANTE DE VOLTAR AO TOPO                     */}
+      {/* 9. BOTÃO FLUTUANTE DE VOLTAR AO TOPO                     */}
       {/* ======================================================== */}
       {mostrarVoltarTopo && (
         <button

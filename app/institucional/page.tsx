@@ -20,6 +20,7 @@ import {
   Flame,
   CheckCircle2
 } from 'lucide-react';
+import FaixaPatrocinadores from '../components/patrocinadores/FaixaPatrocinadores';
 
 export default function Institucional() {
   const [menuMobileAberto, setMenuMobileAberto] = useState(false);
@@ -447,6 +448,9 @@ export default function Institucional() {
           </div>
         </div>
       </section>
+
+      {/* Faixa de patrocinadores (dados em components/patrocinadores/dados.ts) */}
+      <FaixaPatrocinadores />
 
       {/* ======================================================== */}
       {/* 7. FOOTER OFICIAL (id="contato")                         */}
