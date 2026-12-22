@@ -490,26 +490,12 @@ export default function App() {
       </section>
 
       {/* ======================================================== */}
-      {/* 6. PRESENÇA REGIONAL NO VALE DO PARAÍBA                   */}
-      {/* ======================================================== */}
-      <section className="py-12 bg-slate-100 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-xs font-black uppercase text-slate-500 tracking-wider block mb-2">
-            PRESENÇA REGIONAL
-          </span>
-          <h3 className="text-2xl font-black text-slate-900">
-            Dojos Integrados em Todo o Vale
-          </h3>
-        </div>
-      </section>
-
-      {/* ======================================================== */}
-      {/* 7. PATROCINADORES (dados em components/patrocinadores)   */}
+      {/* 6. PATROCINADORES (dados em components/patrocinadores)   */}
       {/* ======================================================== */}
       <Patrocinadores />
 
       {/* ======================================================== */}
-      {/* 8. FOOTER OFICIAL (id="contato" Para Scroll Suave)        */}
+      {/* 7. FOOTER OFICIAL (id="contato" Para Scroll Suave)        */}
       {/* ======================================================== */}
       <footer id="contato" className="bg-[#0f172a] text-slate-300 py-16 border-t-4 border-[#ea580c] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -604,7 +590,7 @@ export default function App() {
       </footer>
 
       {/* ======================================================== */}
-      {/* 9. BOTÃO FLUTUANTE DE VOLTAR AO TOPO                     */}
+      {/* 8. BOTÃO FLUTUANTE DE VOLTAR AO TOPO                     */}
       {/* ======================================================== */}
       {mostrarVoltarTopo && (
         <button
